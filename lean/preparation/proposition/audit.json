@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Only the height-zero empty path contributes at length zero. The first summand is absent at height zero.",
+      "clause": "boundary-weighted-paths",
+      "conclusion": "The recurrence is the weighted path sum, by induction on the length.",
+      "definitions": "The last step comes from height k−1, k or k+1. X 0 and X 1 are independent coefficient variables.",
+      "dependencies": "Mathlib multivariate polynomials and natural-number recursion.",
+      "hypotheses": "Paths start at height zero and stay nonnegative. Up and down steps have weight one. The horizontal weight is s at zero and t above.",
+      "nonvacuity": "The first height-zero moments are 1, s and s²+1.",
+      "quantifiers": "Each nonnegative length and terminal height.",
+      "scope_and_credit": "Cigler v4, §1, (1.1) and §2, p. 9, for the change at height zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty determinant at n=0 is one.",
+      "clause": "shifted-height-zero-determinant",
+      "conclusion": "The determinant supplies coefficient n of the generating series.",
+      "definitions": "The (i,j) entry has length m+i+j and height zero.",
+      "dependencies": "Mathlib Matrix.of and Matrix.det.",
+      "hypotheses": "The moments use the two boundary weights.",
+      "nonvacuity": "At n=1 the determinant is the height-zero moment of length m.",
+      "quantifiers": "The determinant has size n for each nonnegative n and both indices run through Fin n.",
+      "scope_and_credit": "Cigler v4, §1, (1.4) and the empty determinant convention on p. 2, with the boundary weights in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one give 1−x and 1−tx+x² respectively.",
+      "clause": "lucas-factors",
+      "conclusion": "Index zero gives 1−x and a positive index gives 1−L_r(t)x+x².",
+      "definitions": "The Lucas seeds are 2 and t and the recurrence is L_{r+2}=t L_{r+1}−L_r.",
+      "dependencies": "Mathlib polynomials over the coefficient ring.",
+      "hypotheses": "The coefficient embedding C lifts L_r(t) and Polynomial.X is the series variable.",
+      "nonvacuity": "Every factor has constant coefficient one and leading coefficient −1 or 1.",
+      "quantifiers": "The factor is defined at every nonnegative Lucas index r.",
+      "scope_and_credit": "Cigler v4, (1.16), (1.19) and the k=0 case of (1.28).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For even m the middle factor is counted once as a linear factor. For odd m the final index is one.",
+      "clause": "prescribed-product",
+      "conclusion": "The product is Q_m. Its x-degree is the sum of 1+j(m−j) for j from zero through m, namely m+1+binom(m+1,3).",
+      "definitions": "Finset.range (m / 2 + 1) encodes the inclusive range and the exponent is 1+j(m−j).",
+      "dependencies": "Finite products and natural powers of polynomials.",
+      "hypotheses": "In this range 2j≤m, so both natural subtractions agree with integer subtraction.",
+      "nonvacuity": "The product has constant coefficient one and a unit leading coefficient.",
+      "quantifiers": "j ranges from zero through floor(m/2), inclusive.",
+      "scope_and_credit": "Cigler v4, §2, p. 9, equation (2.3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cigler gives d_0(n,t,s)=1 separately. The size-zero determinant gives constant coefficient one for each positive shift.",
+      "clause": "series-and-numerator-degree",
+      "conclusion": "The identity determines R uniquely and the positive natDegree value is its exact generic degree.",
+      "definitions": "R is a polynomial in x over ℤ[t,s] and PowerSeries.mk uses all shifted determinants as coefficients.",
+      "dependencies": "Mathlib formal series, polynomial coercion and natDegree.",
+      "hypotheses": "The denominator is a formal series unit and its multiplication clears division. The polynomial inclusion is injective.",
+      "nonvacuity": "The numerator class is available from the cited fixed result. Its generic degree need not survive specialization.",
+      "quantifiers": "For every integer m≥1 there exists an integral polynomial numerator. The formal series runs over all n≥0.",
+      "scope_and_credit": "Johann Cigler, v4, Conjecture 2.1, p. 9, (2.3) and the exact degree following it. TrureTuring proves these clauses at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion covers both the even m factor 1−x and the quadratic factors.",
+      "clause": "full-multiplicity",
+      "conclusion": "The fractions are reduced with the full displayed multiplicities.",
+      "definitions": "IsRelPrime quantifies over common divisors in ℤ[t,s][x] and requires each to be a unit.",
+      "dependencies": "Mathlib IsRelPrime. Pairwise distinct reciprocal roots over the generic splitting field can be seen by t=α+α⁻¹ with α transcendental.",
+      "hypotheses": "The leading coefficient of Q_m is a unit, so a common divisor of x-degree zero is a unit. Gauss’s lemma over the UFD ℤ[t,s] relates positive-degree common divisors to those over ℚ(t,s).",
+      "nonvacuity": "Coprimality is an additional condition on the unique numerator supplied by the series identity.",
+      "quantifiers": "For every positive m and every common divisor of the determined numerator R and Q_m.",
+      "scope_and_credit": "The question is explicit in the pinned TrureTuring dossier, Triage, Open, lines 69–70. Cigler supplies the earlier fraction and degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e4fab7ce3adf733a48baffdaed198f0183fc91414b45d429d318d7ce43e556da",
+  "repository": "lean4human/L4H-20261209-024920-1443-CiglerBoundaryMotzkinHankelDenominatorSharpness",
+  "reviewer_operation": "site-review-wRJKt2QKsWOlZw44_-W7SbYElbGuAGLrTbUZprH1_-w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed dossier uses the positive-shift scope of the registered formula and explicitly asks whether the printed exponents are attained. The phrase 'reduced denominator' in its preceding formalized bullet is qualified by the actual upstream statement and by the separate Open entry. The publication attributes the fraction and exact degree to Cigler and the follow-up question to the TrureTuring dossier. Both language versions give all weights, indices, coefficients, formula, generic degree and the full common-divisor condition. The formal and preparation Lean files match the review digest and the publication request.",
+  "source_digest": "ae0c30b22a6636de535a8756b487b1102e1e0edcef0dc860b4a965f08d84122a",
+  "target_id": "proposition"
+}
