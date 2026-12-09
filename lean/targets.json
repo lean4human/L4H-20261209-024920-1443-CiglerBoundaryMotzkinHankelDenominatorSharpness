@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-024920-1443-CiglerBoundaryMotzkinHankelDenominatorSharpness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge1$, let $R_m\\in\\mathbb Z[t,s][x]$ be the unique numerator in Cigler’s formula with the specified denominator $Q_m$.\n\n$$\nQ_m(x,t)=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{0,m-2j}(x,t)^{1+j(m-j)},\n\\qquad\n\\sum_{n\\ge 0}d_m(n,t,s)x^n=\\frac{R_m(x,t,s)}{Q_m(x,t)},\n\\qquad\n\\deg_x R_m=\\binom{m+1}{3}+1.\n$$\n\nIs it true that for every $m\\ge1$, every common divisor of $R_m$ and $Q_m$ in $\\mathbb Z[t,s][x]$ is a unit? Equivalently, does each factor in the displayed product retain its full multiplicity over $\\mathbb Q(t,s)$?",
+          "title": "Reduced denominator for Cigler’s boundary-weighted Motzkin Hankel series",
+          "value": "Sharpness determines the minimal denominator of the Hankel generating function over the generic fraction field and the multiplicities of its poles."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge1$，固定 Cigler 公式指定的分母 $Q_m$，令 $R_m\\in\\mathbb Z[t,s][x]$ 为对应的唯一分子。\n\n$$\nQ_m(x,t)=\\prod_{j=0}^{\\lfloor m/2\\rfloor}A_{0,m-2j}(x,t)^{1+j(m-j)},\n\\qquad\n\\sum_{n\\ge 0}d_m(n,t,s)x^n=\\frac{R_m(x,t,s)}{Q_m(x,t)},\n\\qquad\n\\deg_x R_m=\\binom{m+1}{3}+1.\n$$\n\n对每个 $m\\ge1$，$R_m$ 与 $Q_m$ 在 $\\mathbb Z[t,s][x]$ 中的每个公因子是否都是单位？等价地，在 $\\mathbb Q(t,s)$ 上约分后，乘积中每个因子是否都保留其全部重数？",
+          "title": "Cigler 边界加权 Motzkin 路径 Hankel 生成级数的最简分母",
+          "value": "分母的精确性决定 Hankel 生成函数在泛型分式域上的最简分母及各极点的重数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "TrureTuring"
+        ],
+        "locator": "TrureTuring dossier, Triage, Open, for Cigler’s §2, p. 9, Conjecture 2.1 and equation (2.3).",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler stated the generating-function formula and exact numerator degree in Conjecture 2.1. TrureTuring’s CiglerMotzkinHankel.result proves those two claims for every positive shift. The dossier’s Triage records the full multiplicity of the denominator factors as an open question.",
+        "revision": "97bbaf8d9e3d90eb7cf76658c505f82865d4cd06",
+        "sha256": "ae0c30b22a6636de535a8756b487b1102e1e0edcef0dc860b4a965f08d84122a"
+      },
+      "state": "preparing",
+      "target_digest": "3a5fcd315cd69571adb1201fa6f83ca94d0111df4fa8f838227df748e580d469"
+    }
+  }
 }
